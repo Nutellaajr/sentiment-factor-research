@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentiment-factor-research"
+version = "0.1.0"
+description = "Price-behavior and NLP-based sentiment factor research on the S&P 500"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Sentiment Factor Research" }]
+keywords = ["quant", "factor", "sentiment", "finance", "research", "backtest"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "statsmodels>=0.14",
+    "matplotlib>=3.7",
+    "seaborn>=0.12",
+    "yfinance>=0.2.40",
+    "pyarrow>=12.0",
+    "tqdm>=4.65",
+    "lxml>=4.9",
+    "html5lib>=1.1",
+    "beautifulsoup4>=4.12",
+    "lightgbm>=4.0",
+    "scikit-learn>=1.3",
+    "shap>=0.43",
+    "finvizfinance>=1.0",
+    "vaderSentiment>=3.3",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyter>=1.0", "ipython>=8.0"]
+finbert  = ["transformers>=4.40", "torch>=2.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.setuptools.package-dir]
+"" = "."
